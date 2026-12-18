@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bachuu</title>
+  <style>
+    :root {
+      --bg1: #1b0b16;
+      --bg2: #4a1535;
+      --pink: #ff5c93;
+      --soft: #ffd6e5;
+      --card: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color: #fff;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      animation: rise linear infinite;
+      opacity: 0.85;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(-110vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+    .lock-screen, .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    .app { display: none; }
+    h1 { font-size: 1.65rem; margin-bottom: 8px; color: var(--soft); }
+    p.sub { font-size: 0.95rem; opacity: 0.9; margin-bottom: 18px; }
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.28);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff3b7f, #ff85a1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .err { color: #ff9ab8; font-size: 0.88rem; min-height: 20px; margin-top: 6px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .tab-btn {
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      margin: 0;
+      background: rgba(255,255,255,0.14);
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #ff3b7f, #ff85a1); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .photo-box {
+      background: rgba(0,0,0,0.25);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .photo-box img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      object-fit: cover;
+    }
+    .caption { margin-top: 8px; font-size: 0.92rem; color: var(--soft); }
+    .kiss-stage {
+      padding: 24px 14px;
+      border-radius: 18px;
+      background: rgba(255, 59, 127, 0.16);
+      border: 1px dashed rgba(255,255,255,0.35);
+    }
+    .big-emoji { font-size: 3.4rem; transition: transform 0.25s ease; display: inline-block; }
+    .pop { transform: scale(1.35) rotate(-8deg); }
+    .letter {
+      text-align: left;
+      line-height: 1.65;
+      font-size: 0.96rem;
+      background: rgba(0,0,0,0.25);
+      padding: 16px;
+      border-radius: 16px;
+    }
+    .audio-bar { margin-top: 14px; display: flex; gap: 8px; }
+    .audio-bar button { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <!-- Password Lock Screen -->
+  <section class="lock-screen" id="lockScreen">
+    <h1>Secret Surprise</h1>
+    <p class="sub">Khulte hi password daalo, Bachuu</p>
+    <input type="password" id="passInput" placeholder="Password likho (hint: 0609)" />
+    <button onclick="unlockSite()">Unlock Karo</button>
+    <div class="err" id="errMsg"></div>
+  </section>
+
+  <!-- Main Anniversary Site -->
+  <main class="app" id="mainApp">
+    <h1>Happy 2 Months, Bachuu</h1>
+    <p class="sub">Har pal tumhare saath sabse khaas hai</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('photos', this)">Photos</button>
+      <button class="tab-btn" onclick="showTab('kiss', this)">Kiss Scene</button>
+      <button class="tab-btn" onclick="showTab('note', this)">Letter</button>
+    </div>
+
+    <section class="panel active" id="photos">
+      <div class="photo-box">
+        <img src="1797516123241.png" alt="Memory 1" onerror="this.alt='1797516123241.png load nahi hui';" />
+        <div class="caption">Hamari pehli yaad</div>
+      </div>
+      <div class="photo-box">
+        <img src="1797516644388.png" alt="Memory 2" onerror="this.alt='1797516644388.png load nahi hui';" />
+        <div class="caption">Hamesha saath</div>
+      </div>
+    </section>
+
+    <section class="panel" id="kiss">
+      <div class="kiss-stage">
+        <div class="big-emoji" id="kissEmoji">😘</div>
+        <p class="sub" style="margin-top:10px;">Tap karke kiss & heart burst bhejo</p>
+        <button onclick="sendKiss()">Send Kiss</button>
+        <div class="caption" id="kissCount">Kisses sent: 0</div>
+      </div>
+    </section>
+
+    <section class="panel" id="note">
+      <div class="letter">
+        Meri jaan Bachuu,<br><br>
+        2 mahine kaise beet gaye pata hi nahi chala. Tumhari hasi, baatein, aur care meri duniya ko roshan rakhti hai. Chahe doori ho ya waqt, dil hamesha tumhare paas hi rehta hai.<br><br>
+        Always yours.
+      </div>
+    </section>
+
+    <div class="audio-bar">
+      <button onclick="toggleMusic()" id="musicBtn">Play Song</button>
+    </div>
+    <audio id="bgAudio" loop preload="metadata">
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+  </main>
+
+  <script>
+    const SECRET_PASS = "0609"; // Apna password yahan badal sakte ho
+    let kisses = 0;
+
+    function unlockSite() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === SECRET_PASS) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+        burstEmojis(["❤️", "💋", "✨", "😘"], 18);
+        const audio = document.getElementById("bgAudio");
+        audio.play().then(() => {
+          document.getElementById("musicBtn").textContent = "Pause Song";
+        }).catch(() => {});
+      } else {
+        document.getElementById("errMsg").textContent = "Galat password! Dobara try karo.";
+      }
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function sendKiss() {
+      kisses++;
+      document.getElementById("kissCount").textContent = "Kisses sent: " + kisses;
+      const el = document.getElementById("kissEmoji");
+      el.classList.add("pop");
+      setTimeout(() => el.classList.remove("pop"), 260);
+      burstEmojis(["💋", "😘", "💖", "✨"], 14);
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgAudio");
+      const btn = document.getElementById("musicBtn");
+      if (audio.paused) {
+        audio.play().then(() => btn.textContent = "Pause Song").catch(() => {
+          btn.textContent = "song.mp3 check karo";
+        });
+      } else {
+        audio.pause();
+        btn.textContent = "Play Song";
+      }
+    }
+
+    function burstEmojis(list, count) {
+      const layer = document.getElementById("fxLayer");
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "float-item";
+        span.textContent = list[Math.floor(Math.random() * list.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (18 + Math.random() * 20) + "px";
+        span.style.animationDuration = (3.5 + Math.random() * 3.5) + "s";
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 7000);
+      }
+    }
+
+    setInterval(() => burstEmojis(["💗", "✨", "💋"], 2), 1800);
+  </script>
+</body>
+</html>
